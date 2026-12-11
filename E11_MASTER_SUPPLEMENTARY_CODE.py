@@ -292,6 +292,25 @@ def generate_synthetic_demo_data(seed=SEED):
     return frames, True
 
 
+def _colab_upload_paths():
+    """Upload well files inside a live Colab kernel and return saved paths."""
+    try:
+        from google.colab import files
+        uploaded = files.upload()
+    except Exception as exc:
+        raise RuntimeError(
+            "Colab browser upload widget requires running via '%run E11_MASTER_SUPPLEMENTARY_CODE.py' "
+            "inside a notebook cell (not '!python ...'), or uploading files via the left sidebar and entering their path."
+        ) from exc
+    paths = []
+    for fname, content in uploaded.items():
+        dst = os.path.join("/content", fname)
+        with open(dst, "wb") as f:
+            f.write(content)
+        paths.append(dst)
+    return paths
+
+
 def collect_user_paths(input_dir, interactive):
     """Collect custom well file paths interactively, including Colab file upload."""
     if not interactive:
@@ -320,27 +339,11 @@ def collect_user_paths(input_dir, interactive):
         )
 
     if IN_COLAB and choice == "upload":
-        from google.colab import files
-        uploaded = files.upload()
-        paths = []
-        for fname, content in uploaded.items():
-            dst = os.path.join("/content", fname)
-            with open(dst, "wb") as f:
-                f.write(content)
-            paths.append(dst)
-        return paths, False
+        return _colab_upload_paths(), False
 
     raw = input("Enter file path(s) separated by commas, or a folder path: ").strip()
     if IN_COLAB and raw.lower() == "upload":
-        from google.colab import files
-        uploaded = files.upload()
-        paths = []
-        for fname, content in uploaded.items():
-            dst = os.path.join("/content", fname)
-            with open(dst, "wb") as f:
-                f.write(content)
-            paths.append(dst)
-        return paths, False
+        return _colab_upload_paths(), False
 
     entries = [os.path.expanduser(p.strip().strip('"').strip("'")) for p in raw.split(",") if p.strip()]
     resolved = []
@@ -660,7 +663,7 @@ def run_phase2_ml(df_all, out_dir):
 
     model_names = list(get_models().keys())
     print("\n" + "=" * 74)
-    print(f"PHASE 2: {n_splits}-FOLD DEPTH-BLOCKED CV — {len(model_names)} ALGORITHMS (n = {n_ts} LABELLED SAMPLES)")
+    print(f"PHASE 2: {n_splits}-FOLD DEPTH-BLOCKED CV — {len(model_names)} ALGORITHMS (n = {n_ts} REAL TS)")
     print("=" * 74)
 
     bench_rows, cv_all_rows = [], []
@@ -827,7 +830,13 @@ def main():
     input_dir, out_dir = resolve_default_dirs(args)
     interactive = is_interactive(args)
 
-    raw_frames, _ = load_well_dataframes(args, input_dir)
+    raw_frames, is_demo = load_well_dataframes(args, input_dir)
+    if not args.out_dir and not os.getenv("E11_OUT_DIR"):
+        if is_demo:
+            out_dir = os.path.join(get_base_dir(), "outputs_demo")
+        elif args.wells or (not try_find_e11_files(input_dir)):
+            out_dir = os.path.join(get_base_dir(), "outputs_user")
+        os.makedirs(out_dir, exist_ok=True)
     df_all = prepare_features(raw_frames, interactive=interactive)
     run_phase1_hfu(df_all, out_dir)
     run_phase2_ml(df_all, out_dir)

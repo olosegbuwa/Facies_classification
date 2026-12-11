@@ -14,8 +14,9 @@ data/
 *.pkl
 *.grdecl
 
-# Synthetic smoke-test outputs
+# Synthetic smoke-test & external user-run outputs
 outputs_demo/
+outputs_user/
 
 # OS files
 .DS_Store
