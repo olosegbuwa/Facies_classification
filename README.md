@@ -41,13 +41,24 @@ All modeling runs use a single deterministic seed (`random_state = 42`) across t
 
 ## Usage
 
+Run in **Google Colab**, **VS Code / Jupyter**, or any **local Python 3 environment** (`Windows`, `macOS`, `Linux`) using open-source PyPI libraries:
+
 ```bash
 pip install -r requirements.txt
-export E11_DATA_DIR=/path/to/proprietary_well_data   # or place files in ./data
+
+# 1. Quick reproducible smoke test (no proprietary data required; writes to ./outputs_demo)
+python E11_MASTER_SUPPLEMENTARY_CODE.py --demo
+
+# 2. Run on your own carbonate well files (.xlsx or .csv)
+python E11_MASTER_SUPPLEMENTARY_CODE.py --wells path/to/well_1.xlsx path/to/well_2.csv
+
+# 3. Interactive mode (prompts for file paths / Colab upload / --demo if ./data is empty)
 python E11_MASTER_SUPPLEMENTARY_CODE.py
 ```
 
-On Google Colab, the script mounts Google Drive automatically; locally, it reads from `E11_DATA_DIR` (`./data` by default) and writes summary tables and figures to `E11_OUT_DIR` (`./outputs` by default).
+Required columns for user-supplied `.xlsx` / `.csv` files: `Depth` (or `Core Depth`), `GR`, `RES`, `RHOB`, `NPHI`, `DT`, plus `Porosity` (%) and `Permeability` (mD) for Phase 1 HFU clustering, and `Facie` for Phase 2 supervised classification (optional `Well` / `Source_Well`, `Top_C`, `Base_C`).
+
+On Google Colab, the script detects the runtime, mounts Google Drive (or lets you type `upload` when prompted), and auto-installs `xgboost` / `shap` if absent; locally, it reads from `E11_DATA_DIR` (`./data` by default) and writes to `E11_OUT_DIR` (`./outputs` by default, or `./outputs_demo` under `--demo`).
 
 ## Data Availability
 
