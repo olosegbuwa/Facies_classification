@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or diagnostic benchmark tables, please cite the accompanying Energy Geoscience manuscript."
+title: "Core-to-Grid Carbonate Facies & HFU Modeling Pipeline (E11 Platform, Central Luconia)"
+version: "1.0.0"
+date-released: "2026-12-11"
+license: MIT
+authors:
+  - family-names: Egbokhare
+    given-names: James Olosegbuwa
+    affiliation: "Department of Geoscience, Universiti Teknologi PETRONAS, Malaysia"
+  - family-names: Gebretsadik
+    given-names: Haylay Tsegab
+    affiliation: "Department of Geoscience, Universiti Teknologi PETRONAS, Malaysia"
+  - family-names: Balogun
+    given-names: Abdullateef Oluwagbemiga
+    affiliation: "Department of Computing, Universiti Teknologi PETRONAS, Malaysia"
+  - family-names: Yerima
+    given-names: Abdulrasheed Ibrahim
+    affiliation: "Department of Geoscience, Universiti Teknologi PETRONAS, Malaysia"
+  - family-names: Rasool
+    given-names: Muhammad Hammad
+    affiliation: "Department of Geoscience, Universiti Teknologi PETRONAS, Malaysia"
+  - family-names: Ibrahim
+    given-names: Aliyu Ahmad
+    affiliation: "Department of Geoscience, Universiti Teknologi PETRONAS, Malaysia"
+  - family-names: Balogun
+    given-names: Asmau Iyabo
+    affiliation: "Department of Geoscience, Universiti Teknologi PETRONAS, Malaysia"
+keywords:
+  - "Carbonate reservoirs"
+  - "Hydraulic Flow Units"
+  - "Random Forest"
+  - "Depth-blocked cross-validation"
+  - "CCS screening"
+  - "Central Luconia"

@@ -1,0 +1,16 @@
+Model,Fold,Val_Acc_pct
+Random Forest,Fold 1,50.0
+Random Forest,Fold 2,60.0
+Random Forest,Fold 3,61.11
+Random Forest,Fold 4,65.22
+Random Forest,Fold 5,68.0
+XGBoost,Fold 1,50.0
+XGBoost,Fold 2,55.0
+XGBoost,Fold 3,55.56
+XGBoost,Fold 4,73.91
+XGBoost,Fold 5,68.0
+KNN,Fold 1,40.0
+KNN,Fold 2,45.0
+KNN,Fold 3,55.56
+KNN,Fold 4,52.17
+KNN,Fold 5,60.0

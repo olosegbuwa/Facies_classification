@@ -1,0 +1,5 @@
+Facies,Precision,Recall,F1,Support
+Floatstone,1.0,0.5,0.667,18
+Grainstone,0.222,0.118,0.154,17
+Mud/Wackestone,0.56,0.8,0.659,35
+Packstone,0.684,0.722,0.703,36

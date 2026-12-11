@@ -1,0 +1,4 @@
+Model,Mean_Train_Acc_pct,Mean_CV_Acc_pct,CV_SD_pp,CV_95CI_pp,Pooled_OOF_Acc_pct,Overfit_Gap_pp,Macro_F1,Weighted_F1,Floatstone_P,Floatstone_R,Floatstone_F1,Grainstone_P,Grainstone_R,Grainstone_F1,Mud/Wackestone_P,Mud/Wackestone_R,Mud/Wackestone_F1,Packstone_P,Packstone_R,Packstone_F1
+Random Forest,89.13,60.87,6.87,8.53,61.32,28.27,0.577,0.61,0.769,0.556,0.645,0.357,0.294,0.323,0.553,0.743,0.634,0.75,0.667,0.706
+XGBoost,90.04,60.49,10.01,12.43,61.32,29.55,0.546,0.594,1.0,0.5,0.667,0.222,0.118,0.154,0.56,0.8,0.659,0.684,0.722,0.703
+KNN,100.0,50.55,8.05,9.99,50.94,49.45,0.495,0.512,0.625,0.556,0.588,0.261,0.353,0.3,0.59,0.657,0.622,0.536,0.417,0.469

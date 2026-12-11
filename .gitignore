@@ -1,0 +1,19 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Proprietary subsurface data (never commit)
+data/
+*.las
+*.xlsx
+*.xls
+*.joblib
+*.pkl
+*.grdecl
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+Model,Held_Out_Well,Train_N,Test_N,LOWO_Acc_pct,LOWO_Macro_F1
+Random Forest,E11-2 (AA),43,63,44.44,0.378
+XGBoost,E11-2 (AA),43,63,50.79,0.463
+KNN,E11-2 (AA),43,63,44.44,0.356
+Random Forest,E11-3 (BB),63,43,34.88,0.303
+XGBoost,E11-3 (BB),63,43,34.88,0.256
+KNN,E11-3 (BB),63,43,37.21,0.331

@@ -1,0 +1,10 @@
+Block_Size,Model,Mean_CV_Acc_pct,Pooled_OOF_Acc_pct,Macro_F1
+3,Random Forest,58.32,58.49,0.538
+3,XGBoost,59.79,59.43,0.522
+3,KNN,52.29,52.83,0.506
+5,Random Forest,60.87,61.32,0.577
+5,XGBoost,60.49,61.32,0.546
+5,KNN,50.55,50.94,0.495
+7,Random Forest,53.01,50.94,0.448
+7,XGBoost,55.82,54.72,0.489
+7,KNN,49.44,48.11,0.434
