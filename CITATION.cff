@@ -3,6 +3,7 @@ message: "If you use this software or diagnostic benchmark tables, please cite t
 title: "Core-to-Grid Carbonate Facies & HFU Modeling Pipeline (E11 Platform, Central Luconia)"
 version: "1.0.0"
 date-released: "2026-12-11"
+repository-code: "https://github.com/olosegbuwa/Facies_classification"
 license: MIT
 authors:
   - family-names: Egbokhare
