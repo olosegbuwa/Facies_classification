@@ -438,20 +438,37 @@ def get_horizon_bounds(df_w, wname, interactive):
 # 1. PREPROCESSING & 15 DETERMINISTIC CARBONATE-PHYSICS FEATURES
 # ==============================================================================
 def prepare_features(raw_frames, interactive):
-    """Validate schema, interpolate missing logs, normalize depth, and compute 15 features."""
+    """Validate schema, normalize aliases, and derive 15 log features when wireline logs are present."""
     combined = pd.concat(raw_frames, ignore_index=True)
+
+    # Support common user header variants while keeping E11 schema exact
+    if "Facie" not in combined.columns and "Facies" in combined.columns:
+        combined["Facie"] = combined["Facies"]
+    if "Depth" not in combined.columns and "DEPTH" in combined.columns:
+        combined["Depth"] = combined["DEPTH"]
+
+    has_logs = all(c in combined.columns for c in LOG_COLS)
+    has_rcal = {"Porosity", "Permeability"}.issubset(combined.columns)
+    if not has_logs and not has_rcal:
+        raise KeyError(
+            "Input data must include wireline logs (GR, RES, RHOB, NPHI, DT) and/or RCAL columns (Porosity, Permeability)."
+        )
+
     if "Core Depth" in combined.columns and "Depth" in combined.columns:
         combined["Depth_ft"] = combined["Core Depth"].fillna(combined["Depth"])
     elif "Core Depth" in combined.columns:
         combined["Depth_ft"] = combined["Core Depth"]
     elif "Depth" in combined.columns:
         combined["Depth_ft"] = combined["Depth"]
+    elif not has_logs and has_rcal:
+        combined["Depth_ft"] = np.arange(len(combined), dtype=float)
     else:
         raise KeyError("Input data must contain a 'Core Depth' or 'Depth' column.")
 
-    missing_logs = [c for c in LOG_COLS if c not in combined.columns]
-    if missing_logs:
-        raise KeyError(f"Input data is missing required wireline log column(s): {missing_logs}")
+    if not has_logs:
+        missing_logs = [c for c in LOG_COLS if c not in combined.columns]
+        print(f"\n[INFO] Wireline log column(s) {missing_logs} not found — running Phase 1 RCAL HFU mode only.")
+        return combined
 
     processed = []
     for wname, grp in combined.groupby("Source_Well", sort=False):
@@ -502,7 +519,13 @@ def run_phase1_hfu(df_all, out_dir):
         return
 
     df_rcal = df_all.dropna(subset=["Porosity", "Permeability"]).copy()
-    df_rcal = df_rcal[(df_rcal["Porosity"] > 0) & (df_rcal["Permeability"] > 0)].copy()
+    df_rcal["Porosity"] = pd.to_numeric(df_rcal["Porosity"], errors="coerce")
+    df_rcal["Permeability"] = pd.to_numeric(df_rcal["Permeability"], errors="coerce")
+    df_rcal = df_rcal.dropna(subset=["Porosity", "Permeability"])
+    if not df_rcal.empty and float(df_rcal["Porosity"].max()) <= 1.0:
+        print("[INFO] Detected fractional Porosity (max <= 1.0); multiplying by 100 to convert to % for RQI/FZI.")
+        df_rcal["Porosity"] = df_rcal["Porosity"] * 100.0
+    df_rcal = df_rcal[(df_rcal["Porosity"] > 0) & (df_rcal["Porosity"] < 100.0) & (df_rcal["Permeability"] > 0)].copy()
     n_rcal = len(df_rcal)
     if n_rcal < 10:
         print(f"\n[INFO] Only {n_rcal} valid RCAL plug rows found — skipping Phase 1 HFU clustering.")
@@ -622,6 +645,9 @@ def _fit_fold_predict(clf, X_tr, y_tr, X_val):
 
 def run_phase2_ml(df_all, out_dir):
     """Run depth-blocked CV benchmarking, RF SHAP, LOWO, and block-size sensitivity."""
+    if not all(c in df_all.columns for c in FEATURES):
+        print("\n[INFO] Wireline predictor columns missing — skipping Phase 2 supervised benchmarking.")
+        return
     if "Facie" not in df_all.columns or df_all["Facie"].dropna().empty:
         print("\n[INFO] No 'Facie' labels found — skipping Phase 2 supervised benchmarking.")
         return

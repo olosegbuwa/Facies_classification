@@ -56,7 +56,9 @@ python E11_MASTER_SUPPLEMENTARY_CODE.py --wells path/to/well_1.xlsx path/to/well
 python E11_MASTER_SUPPLEMENTARY_CODE.py
 ```
 
-Required columns for user-supplied `.xlsx` / `.csv` files: `Depth` (or `Core Depth`), `GR`, `RES`, `RHOB`, `NPHI`, `DT`, plus `Porosity` (%) and `Permeability` (mD) for Phase 1 HFU clustering, and `Facie` for Phase 2 supervised classification (optional `Well` / `Source_Well`, `Top_C`, `Base_C`).
+Required columns for user-supplied `.xlsx` / `.csv` files:
+- **Phase 1 only (RCAL HFU replication):** `Porosity` (% `[0–100]` or fractional `[0–1]`) and `Permeability` (`mD`), plus optional `Facie` / `Facies` (for facies cross-tabulation & boxplots).
+- **Full Phases 1–2 (with ML benchmarking):** `Depth` (or `Core Depth`), `GR`, `RES`, `RHOB`, `NPHI`, `DT`, `Facie` (`Porosity` and `Permeability` optional if running Phase 2 only; optional `Well` / `Source_Well`, `Top_C`, `Base_C`).
 
 On Google Colab, the script detects the runtime, mounts Google Drive (or lets you type `upload` when prompted), and auto-installs `xgboost` / `shap` if absent; locally, it reads from `E11_DATA_DIR` (`./data` by default) and writes to `E11_OUT_DIR` (`./outputs` by default, or `./outputs_demo` under `--demo`).
 
